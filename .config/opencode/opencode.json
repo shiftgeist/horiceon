@@ -1,8 +1,16 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "agents": {
+    "quick": {
+      "description": "Mechanical edits, search, boilerplate, renames, commit messages",
+      "permissions": [
+        { "action": "tool_search_tool_regex", "resource": "*", "effect": "deny" }
+      ],
+      "mode": "subagent",
+      "model": "github-copilot/claude-haiku-5.5"
+    },
     "btw": {
-      "model": "github-copilot/gpt-6.2-sol"
+      "model": "github-copilot/gpt-6.2-sol#medium"
     },
     "commit": {
       "model": "github-copilot/claude-haiku-5.5",
@@ -32,7 +40,7 @@
       ]
     },
     "side": {
-      "model": "github-copilot/gpt-6.2-sol#low"
+      "model": "github-copilot/gpt-6.2-sol#medium"
     },
     "summary": {
       "model": "github-copilot/gemini-4-hydrogen#low"
@@ -228,7 +236,21 @@
           "--open-web-dashboard",
           "False"
         ],
-        "type": "local"
+        "type": "local",
+        "protocol": "legacy"
+      },
+      "browse": {
+        "type": "local",
+        "command": [
+          "browse",
+          "mcp",
+          "firefox"
+        ],
+        "cwd": "/Users/felix",
+        "pool": true,
+        "environment": {
+          "OPENCODE_BROWSER_RUNTIME": "auto-update"
+        }
       }
     }
   },
@@ -292,6 +314,11 @@
       "action": "shell",
       "effect": "allow",
       "resource": "brew info *"
+    },
+    {
+      "action": "shell",
+      "effect": "allow",
+      "resource": "brew list --versions *"
     },
     {
       "action": "shell",
@@ -453,6 +480,68 @@
       "effect": "allow",
       "resource": "docker info *"
     },
+    {
+      "action": "shell",
+      "effect": "allow",
+      "resource": "docker compose ps *"
+    },
+    {
+      "action": "shell",
+      "effect": "allow",
+      "resource": "docker compose ls"
+    },
+    {
+      "action": "shell",
+      "effect": "allow",
+      "resource": "docker compose images"
+    },
+    {
+      "action": "shell",
+      "effect": "allow",
+      "resource": "docker compose top"
+    },
+    {
+      "action": "shell",
+      "effect": "allow",
+      "resource": "docker compose port *"
+    },
+    {
+      "action": "shell",
+      "effect": "allow",
+      "resource": "docker compose version"
+    },
+    {
+      "action": "shell",
+      "effect": "allow",
+      "resource": "docker compose logs --tail *"
+    },
+    {
+      "action": "shell",
+      "effect": "allow",
+      "resource": "docker compose config --quiet"
+    },
+    {
+      "action": "shell",
+      "effect": "allow",
+      "resource": "docker manifest inspect *"
+    },
+    { "action": "shell", "effect": "allow", "resource": "docker compose config --services" },
+    { "action": "shell", "effect": "allow", "resource": "docker compose config --volumes" },
+    { "action": "shell", "effect": "allow", "resource": "docker compose config --images" },
+    { "action": "shell", "effect": "allow", "resource": "docker compose config --profiles" },
+    { "action": "shell", "effect": "allow", "resource": "docker buildx imagetools inspect *" },
+    { "action": "shell", "effect": "allow", "resource": "docker ps *" },
+    { "action": "shell", "effect": "allow", "resource": "docker images *" },
+    { "action": "shell", "effect": "allow", "resource": "docker version" },
+    { "action": "shell", "effect": "allow", "resource": "docker system df" },
+    { "action": "shell", "effect": "allow", "resource": "docker context ls" },
+    { "action": "shell", "effect": "allow", "resource": "docker network ls" },
+    { "action": "shell", "effect": "allow", "resource": "docker volume ls" },
+    { "action": "shell", "effect": "allow", "resource": "docker top *" },
+    { "action": "shell", "effect": "allow", "resource": "docker port *" },
+    { "action": "shell", "effect": "allow", "resource": "docker diff *" },
+    { "action": "shell", "effect": "allow", "resource": "docker stats --no-stream *" },
+    { "action": "shell", "effect": "allow", "resource": "docker search *" },
     {
       "action": "shell",
       "effect": "allow",
@@ -745,6 +834,11 @@
     },
     {
       "action": "shell",
+      "effect": "allow",
+      "resource": "git ls-remote *"
+    },
+    {
+      "action": "shell",
       "effect": "deny",
       "resource": "git merge *"
     },
@@ -772,11 +866,6 @@
       "action": "shell",
       "effect": "deny",
       "resource": "git reset *"
-    },
-    {
-      "action": "shell",
-      "effect": "deny",
-      "resource": "git restore *"
     },
     {
       "action": "shell",
@@ -1017,6 +1106,11 @@
       "action": "shell",
       "effect": "allow",
       "resource": "kubectl kustomize *"
+    },
+    {
+      "action": "shell",
+      "effect": "deny",
+      "resource": "kustomize *"
     },
     {
       "action": "shell",
@@ -1267,6 +1361,16 @@
       "action": "shell",
       "effect": "allow",
       "resource": "pnpm exec tsc *"
+    },
+    {
+      "action": "shell",
+      "effect": "allow",
+      "resource": "pnpm --filter * exec tsc *"
+    },
+    {
+      "action": "shell",
+      "effect": "allow",
+      "resource": "*pnpm --filter * exec vitest *"
     },
     {
       "action": "shell",
@@ -1725,11 +1829,6 @@
     },
     {
       "action": "edit",
-      "effect": "allow",
-      "resource": "./*"
-    },
-    {
-      "action": "edit",
       "effect": "deny",
       "resource": "*openspec/*"
     },
@@ -1817,6 +1916,16 @@
       "action": "read",
       "effect": "allow",
       "resource": "*.env.example"
+    },
+    {
+      "action": "shell",
+      "effect": "allow",
+      "resource": "pg_isready *"
+    },
+    {
+      "action": "shell",
+      "effect": "allow",
+      "resource": "lsof -nP -iTCP:* -sTCP:LISTEN"
     }
   ],
   "plugins": [

@@ -640,6 +640,8 @@ if _check-commands opencode headroom; then
 	alias serena="uvx --from serena-agent serena"
 	alias serena-index="serena project index"
 	alias models-gh="opencode models | grep github-copilot"
+	alias skills-update="pnpx skills update"
+	alias skills-update-g="pnpx skills update -g"
 
 	function headroom-install-apply() {
 		# opencode -s ses_ec164f53cffe1qRMZ1EQKydHi1
@@ -667,7 +669,7 @@ if _check-commands opencode headroom; then
 			--env HEADROOM_OUTPUT_HOLDOUT=0.1
 
 			# budget
-			--env HEADROOM_BUDGET=2
+			--env HEADROOM_BUDGET=5
 			--env HEADROOM_BUDGET_PERIOD=hourly
 
 			# Cache-safe dedup of text repeated across turns
@@ -860,8 +862,9 @@ if _check-commands yq; then
 
 	alias B="run build"
 	alias D="run dev"
-	alias T="run test"
 	alias I="run install"
+	alias S="run start"
+	alias T="run test"
 fi
 
 if _check-commands zoxide; then

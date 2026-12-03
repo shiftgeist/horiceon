@@ -1,12 +1,41 @@
 # AGENTS.md
 
-- Do not reinvent the wheel. Check existing tools and libraries before you propose custom code.
+- I control the dev servers. You may ask me to restart them.
+
+## Code
+
+- Be lazy.
 - Code and configuration are the source of truth for implementation behavior.
+- Code is self-documenting. Do not write comments.
+- Do not reinvent the wheel. Check existing tools and libraries before you propose custom code.
+- When writing tests, write them before the application code.
+- Not everything needs tests. Sometimes it's overkill.
+- Internal tools, admin UIs, and scripts don't need the polish of public-facing services: functional and readable beats pixel-perfect, so skip custom styling, animations, extensive edge-case handling, and i18n unless asked.
+
+## Documentation
+
 - Do not duplicate pipeline rules, configuration values, types, or implementation details in documentation. Link to their authoritative sources.
 - Keep documentation focused on rationale, consumer examples, and operator steps that code does not explain.
-- Before each bash command, explain what it reads and what it may change.
-- Code is self-documenting. Do not write comments.
-- Write tests before the application code.
+- Update existing documentation.
+
+## Final report
+
+- Only if the final report is longer than 5 lines, add a `## TLDR` section after it.
+- Short reports (5 lines or fewer) get no TLDR.
+
+<!-- model:cost-check -->
+
+## Model cost check
+
+Do this before starting a task.
+
+If the task is small like mechanical work, stop and tell me: "This is a small-model task, switch to a smaller model or use @quick."
+
+Mechanical means: command, find, find-and-replace, rename, reformat, move files, add imports, boilerplate, commit messages, grep/search, summarizing a file.
+
+Delegate to @quick when it is part of a bigger task.
+
+<!-- /model:cost-check -->
 
 <!-- headroom:memory-instructions -->
 

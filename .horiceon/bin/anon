@@ -6,6 +6,7 @@
 #   "presidio-anonymizer",
 #   "prompt-toolkit",
 #   "pyperclip",
+#   "pypdf",
 #   "spacy",
 #   "de-core-news-sm @ https://github.com/explosion/spacy-models/releases/download/de_core_news_sm-3.8.0/de_core_news_sm-3.8.0-py3-none-any.whl",
 # ]
@@ -18,24 +19,29 @@ from presidio_analyzer.nlp_engine import NlpEngineProvider
 from presidio_anonymizer import AnonymizerEngine
 from prompt_toolkit import PromptSession
 from prompt_toolkit.key_binding import KeyBindings
+from pypdf import PdfReader
 
-keys = KeyBindings()
+pdf_path_given = len(sys.argv) > 1
 
+if pdf_path_given:
+    pdf = PdfReader(sys.argv[1])
+    text = "\n".join(page.extract_text() for page in pdf.pages)
+else:
+    keys = KeyBindings()
 
-@keys.add("enter")
-def submit(event):
-    event.current_buffer.validate_and_handle()
+    @keys.add("enter")
+    def submit(event):
+        event.current_buffer.validate_and_handle()
 
+    session = PromptSession(multiline=True, key_bindings=keys)
 
-session = PromptSession(multiline=True, key_bindings=keys)
-
-try:
-    text = session.prompt("einfügen + Enter > ")
-except (EOFError, KeyboardInterrupt):
-    sys.exit()
+    try:
+        text = session.prompt("einfügen + Enter > ")
+    except (EOFError, KeyboardInterrupt):
+        sys.exit()
 
 if not text.strip():
-    sys.exit()
+    sys.exit("kein Text gefunden")
 
 nlp_engine = NlpEngineProvider(
     nlp_configuration={
@@ -47,9 +53,7 @@ nlp_engine = NlpEngineProvider(
 registry = RecognizerRegistry(supported_languages=["de"])
 registry.load_predefined_recognizers(nlp_engine=nlp_engine, languages=["de"])
 
-analyzer = AnalyzerEngine(
-    nlp_engine=nlp_engine, registry=registry, supported_languages=["de"]
-)
+analyzer = AnalyzerEngine(nlp_engine=nlp_engine, registry=registry, supported_languages=["de"])
 anonymizer = AnonymizerEngine()
 
 findings = analyzer.analyze(text=text, language="de")

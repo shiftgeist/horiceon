@@ -1,7 +1,7 @@
 {
   "$schema": "https://opencode.ai/v2/cli.json",
   "theme": {
-    "name": "system"
+    "name": "ayu"
   },
   "diffs": {
     "wrap": "word"
@@ -16,6 +16,7 @@
     "./herdr-opencode",
     "./plugins/new-session",
     "./plugins/queue-sidebar",
+    "./plugins/project-cost-sidebar",
     {
       "package": "opencode-visual-cache@1.7.5",
       "options": {

@@ -18,5 +18,6 @@
   },
   "theme": "Catppuccin Mocha - No Italics",
   "ui_font_family": "DankMono Nerd Font",
-  "ui_font_size": 15
+  "ui_font_size": 15,
+  "context_servers": {}
 }

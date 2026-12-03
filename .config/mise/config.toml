@@ -7,6 +7,7 @@
 "go:mvdan.cc/sh/v3/cmd/shfmt" = "latest"
 "go" = "latest"
 "node" = "latest"
+"npm:@opencode/browse" = "dev"
 "npm:agent-browser" = "latest"
 "npm:corepack" = "latest"
 "npm:cpd" = "latest"

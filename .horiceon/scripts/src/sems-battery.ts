@@ -250,8 +250,8 @@ async function main(args: Flags) {
   const { apiBaseUrl, token } = await login(env, flags.debug, signal)
   const pf = await getPowerflow(apiBaseUrl, token, env.SEMS_STATION_ID, flags.debug, signal)
 
-  const iconCharge = scaleToBar(pf.pv, 0, 5, ['', '🪫', '⛽'])
-  const iconsBattery = scaleToBar(pf.soc, 10, 95, ['🔴', '🟠', '🟡', '🟣', '⚪', '🔵', '🟢'])
+  const iconCharge = scaleToBar(pf.pv, 0, 7.5, ['', '', '⛽'])
+  const iconsBattery = scaleToBar(pf.soc, 10, 95, ['🔴', '🟠', '🟡', '⚪', '🔵', '🟢'])
   const iconsBatteryChange = scaleToBar(pf.betteryStatus, -1, 1, ['▼', '', '▲'])
 
   if (flags.json) {

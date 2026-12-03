@@ -1,17 +1,17 @@
 [alias]
-br = for-each-ref --color=auto --sort=-committerdate refs/heads/ --format='%(HEAD) %(align:12)%(committerdate:relative)%(end)  %(align:10)%(committerdate:short)%(end)  %(if:equals=*)%(HEAD)%(then)%(color:bold)%(end)%(refname:short)%(color:reset)'
+br = branch --sort=-committerdate
+br-base= !git merge-base --fork-point main | cut -c1-7
 br-cleanup-merged = !git branch --merged | grep -E -v '(^\\*|master|dev|main)' | xargs git branch -d && git pull --prune
 br-nuke = "!f() { git branch -d \"$@\" && git push origin --delete \"$@\"; }; f"
 br-nuke-all = !git branch | grep -E -v '(^\\*|master|dev|main)' | xargs git branch -D && git pull --prune
-bra = branch --sort=-committerdate
-bri = coi
+brl = for-each-ref --color=auto --sort=-committerdate refs/heads/ --format='%(HEAD) %(align:12)%(committerdate:relative)%(end)  %(align:10)%(committerdate:short)%(end)  %(if:equals=*)%(HEAD)%(then)%(color:bold)%(end)%(refname:short)%(color:reset)'
 brn = rev-parse --abbrev-ref HEAD
 co = checkout
 coi = !git br | fzf --preview 'git log --oneline --color=always -20 {-1} --' --preview-window=right:40% | awk '{print $NF}' | xargs git switch
+diffa = diff HEAD -U99999
 find-mod = "!f() { { git diff --name-only HEAD -- \"$@\"; git ls-files --others --exclude-standard -- \"$@\"; } | sort -u; }; f"
 lo = "!f() { git log --graph --format='%h %C(auto)%d%C(reset) %s %C(dim)(%an, %ar)%C(reset)' ${1:-$(git brn)}; }; f"
 ls-worktree = status -uall --porcelain
-merge-base-current= !git merge-base --fork-point main | cut -c1-7
 pl = pull
 pls = pull --autostash
 pu = push
@@ -23,6 +23,7 @@ reset-base-main-hard = !git reset --hard $(git merge-base main HEAD)
 reset-hardest = !git reset --hard origin/$(git brn) && git clean -f -q .
 rollback-main= !git checkout main --
 st = status --untracked-files=no
+touched = !"{ git diff --name-only --diff-filter=d HEAD; git ls-files --others --exclude-standard; } | sort -u"
 up = !git push --set-upstream origin $(git brn)
 whoami = !git config --get user.name && git config --get user.email
 
@@ -55,8 +56,8 @@ program = gpg2
 defaultBranch = main
 
 [user]
-name = "Felix Hungenberg"
-email = "30648730+shiftgeist@users.noreply.github.com"
+name = "User Name"
+email = "your@example.org"
 
 [includeIf "hasconfig:remote.*.url:https://*dev.azure.com/**"]
 path = ~/.gitconfig-Azure-DevOps

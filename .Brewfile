@@ -2,7 +2,6 @@ tap "crmne/tap"
 tap "homebrew/cask"
 tap "homebrew/core"
 tap "jackchuka/tap"
-tap "ylluminate/ladybird"
 # Clone of cat(1) with syntax highlighting and Git integration
 brew "bat"
 # Resource monitor. C++ version and continuation of bashtop and bpytop
@@ -37,7 +36,6 @@ brew "herdr"
 brew "hyperfine"
 # Tools and libraries to manipulate images in select formats
 brew "imagemagick"
-# Truly independent web browser
 # LLM inference in C/C++
 brew "llama.cpp"
 # Fast, async, resource-friendly link checker
@@ -84,6 +82,8 @@ brew "zoxide"
 brew "jackchuka/tap/mdschema", trusted: true
 # Image editing and design software
 cask "affinity"
+# Terminal interface for Antigravity agents
+cask "antigravity-cli"
 # Cross platform SQL editor and database management app
 cask "beekeeper-studio"
 # 3D creation suite
@@ -94,6 +94,7 @@ cask "bruno"
 cask "cyberduck"
 # Collaborative team software
 cask "figma"
+# Text typefaces for TeX derived from Computer Modern
 cask "font-latin-modern"
 # Terminal emulator as alternative to Apple's Terminal app
 cask "iterm2"
@@ -101,8 +102,8 @@ cask "iterm2"
 cask "keepassxc"
 # Tool to prevent the system from going into sleep mode
 cask "keepingyouawake"
-# Unofficial rolling build of the Ladybird web browser
-cask "ylluminate/ladybird/ladybird-nightly", trusted: true
+# Web browser
+cask "ladybird"
 # Open-source cross-platform alternative to AirDrop
 cask "localsend"
 # Clipboard manager

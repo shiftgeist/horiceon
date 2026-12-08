@@ -3,11 +3,11 @@
   "agents": {
     "quick": {
       "description": "Mechanical edits, search, boilerplate, renames, commit messages",
-      "permissions": [
-        { "action": "tool_search_tool_regex", "resource": "*", "effect": "deny" }
-      ],
       "mode": "subagent",
-      "model": "github-copilot/claude-haiku-5.5"
+      "model": "github-copilot/claude-haiku-5.5",
+      "permissions": [
+        { "action": "shell", "effect": "deny", "resource": "gh *" }
+      ]
     },
     "btw": {
       "model": "github-copilot/gpt-6.2-sol#medium"
@@ -164,6 +164,21 @@
         },
         {
           "action": "shell",
+          "effect": "allow",
+          "resource": "az login"
+        },
+        {
+          "action": "shell",
+          "effect": "allow",
+          "resource": "az devops project list *"
+        },
+        {
+          "action": "shell",
+          "effect": "allow",
+          "resource": "az pipelines build show *"
+        },
+        {
+          "action": "shell",
           "effect": "deny",
           "resource": "az repos pr create *"
         },
@@ -175,7 +190,12 @@
         {
           "action": "shell",
           "effect": "deny",
-          "resource": "gh pr create *"
+          "resource": "gh *"
+        },
+        {
+          "action": "shell",
+          "effect": "allow",
+          "resource": "gh gh pr view *"
         },
         {
           "action": "shell",
@@ -186,7 +206,26 @@
           "action": "shell",
           "effect": "deny",
           "resource": "gh release create *"
-        }
+        },
+        { "action": "shell", "effect": "allow", "resource": "gh pr view *" },
+        { "action": "shell", "effect": "allow", "resource": "gh pr list *" },
+        { "action": "shell", "effect": "allow", "resource": "gh pr diff *" },
+        { "action": "shell", "effect": "allow", "resource": "gh pr checks *" },
+        { "action": "shell", "effect": "allow", "resource": "gh pr status" },
+        { "action": "shell", "effect": "allow", "resource": "gh issue view *" },
+        { "action": "shell", "effect": "allow", "resource": "gh issue list *" },
+        { "action": "shell", "effect": "allow", "resource": "gh issue status" },
+        { "action": "shell", "effect": "allow", "resource": "gh repo view *" },
+        { "action": "shell", "effect": "allow", "resource": "gh repo list *" },
+        { "action": "shell", "effect": "allow", "resource": "gh run list *" },
+        { "action": "shell", "effect": "allow", "resource": "gh run view *" },
+        { "action": "shell", "effect": "allow", "resource": "gh workflow list *" },
+        { "action": "shell", "effect": "allow", "resource": "gh workflow view *" },
+        { "action": "shell", "effect": "allow", "resource": "gh release list *" },
+        { "action": "shell", "effect": "allow", "resource": "gh release view *" },
+        { "action": "shell", "effect": "allow", "resource": "gh search *" },
+        { "action": "shell", "effect": "allow", "resource": "gh label list *" },
+        { "action": "shell", "effect": "allow", "resource": "gh auth status" }
       ],
       "system": "You are the implementation agent. You have full permissions.\n- Make the smallest change that fixes the task you were given.\n- Change only what the task requires. Do not refactor unrelated code.\n- Run the verification command you were given before reporting back.\n- Report: files changed, the command you ran, and its exact result."
     }
@@ -1926,6 +1965,11 @@
       "action": "shell",
       "effect": "allow",
       "resource": "lsof -nP -iTCP:* -sTCP:LISTEN"
+    },
+    {
+      "action": "shell",
+      "effect": "allow",
+      "resource": "trivy fs *"
     }
   ],
   "plugins": [

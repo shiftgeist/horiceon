@@ -25,15 +25,21 @@
 
 <!-- model:cost-check -->
 
-## Model cost check
+Delegation
 
-Do this before starting a task.
+Before starting a task, check whether it is mechanical.
 
-If the task is small like mechanical work, stop and tell me: "This is a small-model task, switch to a smaller model or use @quick."
+Mechanical means: commands, find, find-and-replace, rename, reformat, move files, add imports, boilerplate, commit messages, grep/search, summarizing a file.
 
-Mechanical means: command, find, find-and-replace, rename, reformat, move files, add imports, boilerplate, commit messages, grep/search, summarizing a file.
+This does not include: debugging, root-cause analysis, design or architecture decisions, writing new logic, code review, security-sensitive changes, refactors that need understanding of the code, complex edits (changes where multiple pieces of code depend on each other logically), and anything with ambiguous requirements.
 
-Delegate to @quick when it is part of a bigger task.
+Rule of thumb: if the edit can't be described as one exact, self-contained change per location, it isn't mechanical.
+
+Whole task is mechanical: spawn @quick with the full task. Don't do it yourself and don't ask me.
+Part of a bigger task is mechanical: spawn @quick for that part, then continue with the rest.
+Independent mechanical steps: spawn several @quick agents in parallel.
+
+Give @quick everything it needs (paths, exact change, expected output). It has no context from this conversation.
 
 <!-- /model:cost-check -->
 

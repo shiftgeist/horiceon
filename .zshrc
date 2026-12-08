@@ -619,9 +619,9 @@ if _check-commands mise; then
 	alias ts-prune="pnpx knip"
 	alias pip="uv pip"
 	alias whichllm="uvx whichllm@latest"
-	alias fastllm="whichllm --speed fast"
-	alias codellm="whichllm --profile coding --speed fast"
-	alias benchllm="whichllm bench --engine llama.cpp"
+	alias llmfast="whichllm --speed fast"
+	alias llmcode="whichllm --profile coding --speed fast"
+	alias llmbench="whichllm bench --yes"
 fi
 
 if _check-commands networkQuality; then

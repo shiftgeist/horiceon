@@ -1,6 +1,5 @@
 tap "crmne/tap"
 tap "homebrew/cask"
-tap "homebrew/core"
 tap "jackchuka/tap"
 # Clone of cat(1) with syntax highlighting and Git integration
 brew "bat"
@@ -36,6 +35,8 @@ brew "herdr"
 brew "hyperfine"
 # Tools and libraries to manipulate images in select formats
 brew "imagemagick"
+# Truly independent web browser
+brew "ladybird", args: ["HEAD"], link: false
 # LLM inference in C/C++
 brew "llama.cpp"
 # Fast, async, resource-friendly link checker

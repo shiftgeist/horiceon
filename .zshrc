@@ -53,6 +53,7 @@ function _ask() {
 function _link-if-missing() {
 	local source="$1"
 	local target="$2"
+	local use_sudo="${3:-true}"
 
 	[[ -e $target ]] && return 0
 
@@ -61,10 +62,15 @@ function _link-if-missing() {
 		return 1
 	fi
 
-	_ask "$target is missing. Create symlink (sudo required in next step)?" || return 0
+	if [[ $use_sudo == true ]]; then
+		_ask "$target is missing. Create symlink (sudo required in next step)?" || return 0
 
-	echo "ln -s \"$source\" \"$target\""
-	sudo ln -s "$source" "$target"
+		echo "ln -s \"$source\" \"$target\""
+
+		sudo ln -s "$source" "$target"
+	else
+		ln -s "$source" "$target"
+	fi
 }
 
 function _detect_platform() {
@@ -233,6 +239,7 @@ alias horiceon="/usr/bin/git --git-dir=$RICE_HOME --work-tree=$HOME"
 alias la="ls -la"
 alias now="date +%s"
 alias timestamp="date +%s"
+alias date-iso="date +%s"
 alias censor="anon"
 alias oc-censor="anon"
 
@@ -486,7 +493,9 @@ if _check-commands brew; then
 		cyberduck \
 		figma \
 		iterm2 \
+		homebrew/cask/ladybird \
 		obsidian \
+		spotifast \
 		spotify \
 		zen"
 	alias brew-up="brew upgrade && mise-up && dprint-up && brew-bundle-dump && echo 'brew ✅'"
@@ -786,7 +795,9 @@ if _check-commands yq; then
 				shift
 				;;
 			*)
-				if [ -f "package.json" ]; then
+				if [ -f ".mise.toml" ] || [ -f "mise.toml" ]; then
+					tool="mise"
+				elif [ -f "package.json" ]; then
 					if [ -f "pnpm-lock.yaml" ]; then
 						tool="pnpm"
 					elif [ -f "bun.lockb" ] || [ -f "bun.lock" ]; then
@@ -794,8 +805,6 @@ if _check-commands yq; then
 					else
 						tool="npm"
 					fi
-				elif [ -f ".mise.toml" ] || [ -f "mise.toml" ]; then
-					tool="mise"
 				elif [ -f "Makefile" ]; then
 					tool="make"
 				else
